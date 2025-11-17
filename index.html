@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>WeatherSphere - Modern Weather App</title>
+
+    <!-- Use a clean webfont -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- AOS CSS (added) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body class="default">
+    <div class="page-wrap">
+        <main class="container" role="main" aria-labelledby="app-title">
+            <header class="app-header" aria-hidden="false">
+                <div class="header-top">
+                    <h1 id="app-title" class="title" data-aos="fade-down" data-aos-duration="700">
+                        <span class="logo" aria-hidden="true"><i class="fas fa-cloud-sun"></i></span>
+                        <span class="brand">WeatherSphere</span>
+                    </h1>
+                    <p class="app-subtitle" data-aos="fade-down" data-aos-duration="700" data-aos-delay="80">Your Modern Weather Companion</p>
+                </div>
+
+                <!-- decorative skyline / subtle gradient line -->
+                <div class="header-visual" aria-hidden="true">
+                    <div class="sun"></div>
+                </div>
+            </header>
+
+            <section class="search-area" aria-label="Search city">
+                <!-- keep IDs the same so existing script.js works -->
+                <label for="city-input" class="visually-hidden">Enter city name</label>
+                <div class="search-container" data-aos="fade-right" data-aos-duration="600" data-aos-once="true">
+                    <input
+                        id="city-input"
+                        type="text"
+                        placeholder="Enter city name..."
+                        aria-label="City name"
+                        autocomplete="off"
+                    />
+                    <button id="search-btn" aria-label="Search">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <span class="btn-text">Search</span>
+                    </button>
+                </div>
+
+                <!-- optional hint row (purely visual) -->
+                <div class="hint-row" aria-hidden="true" data-aos="fade-up" data-aos-duration="600" data-aos-delay="120">
+                    <small>Try: <span class="hint">New York</span> · <span class="hint">Tokyo</span> · <span class="hint">Paris</span></small>
+                </div>
+            </section>
+
+            <!-- overlay style blocks but keep same IDs -->
+            <div class="loading" id="loading" role="status" aria-live="polite" data-aos="fade" data-aos-duration="600">
+                <i class="fas fa-spinner" aria-hidden="true"></i>
+                <p>Loading weather data...</p>
+            </div>
+
+            <div class="error" id="error" role="alert" aria-live="assertive" data-aos="shake" data-aos-duration="700">
+                <p>City not found. Please try again.</p>
+            </div>
+
+
+            <footer class="footer" aria-hidden="false" data-aos="fade-up" data-aos-duration="600" data-aos-delay="180">
+                <p>Made with <span class="heart" aria-hidden="true">♥</span> &nbsp; • &nbsp; <small>WeatherSphere UI</small></p>
+            </footer>
+        </main>
+        
+            <section class="weather-info card" id="weather-info" aria-labelledby="city-name">
+                <!-- Keep element IDs unchanged; script.js will populate them -->
+                <div class="city-block" data-aos="fade-up" data-aos-duration="700" data-aos-once="true">
+                    <h2 class="city-name" id="city-name">New York</h2>
+                    <p class="date" id="date">Monday, June 12, 2023</p>
+                </div>
+
+                <div class="main-row">
+                    <div class="temperature" id="temperature" data-aos="zoom-in" data-aos-duration="700" data-aos-once="true">22°C</div>
+
+                    <div class="weather-summary" data-aos="fade-left" data-aos-duration="700" data-aos-delay="120">
+                        <i class="fas fa-sun" id="weather-icon" aria-hidden="true"></i>
+                        <div class="weather-desc" id="weather-description">Sunny</div>
+                        <div class="meta small">
+                            <span class="cap">Powered by OpenWeatherMap API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-details" role="list">
+                    <div class="detail" role="listitem" data-aos="fade-up" data-aos-duration="650" data-aos-delay="80">
+                        <i class="fas fa-wind" aria-hidden="true"></i>
+                        <div class="detail-title">Wind Speed</div>
+                        <div class="detail-value" id="wind-speed">5 km/h</div>
+                    </div>
+
+                    <div class="detail" role="listitem" data-aos="fade-up" data-aos-duration="650" data-aos-delay="140">
+                        <i class="fas fa-tint" aria-hidden="true"></i>
+                        <div class="detail-title">Humidity</div>
+                        <div class="detail-value" id="humidity">65%</div>
+                    </div>
+
+                    <div class="detail" role="listitem" data-aos="fade-up" data-aos-duration="650" data-aos-delay="200">
+                        <i class="fas fa-temperature-low" aria-hidden="true"></i>
+                        <div class="detail-title">Feels Like</div>
+                        <div class="detail-value" id="feels-like">24°C</div>
+                    </div>
+
+                    <div class="detail" role="listitem" data-aos="fade-up" data-aos-duration="650" data-aos-delay="260">
+                        <i class="fas fa-compress-arrows-alt" aria-hidden="true"></i>
+                        <div class="detail-title">Pressure</div>
+                        <div class="detail-value" id="pressure">1013 hPa</div>
+                    </div>
+                </div>
+            </section>
+    </div>
+
+    <!-- AOS JS (added) -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      // Initialize AOS — placed BEFORE your script.js so it's ready when your code runs
+      AOS.init({
+        duration: 700,
+        easing: 'ease-out-cubic',
+        once: false,
+        mirror: false
+      });
+    </script>
+
+    <!-- Do not modify script.js; leave link as-is -->
+    <script src="script.js"></script>
+</body>
+</html>
